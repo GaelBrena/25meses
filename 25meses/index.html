@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>25 lucecitas para mi amor</title>
+<meta name="claude:search" content="Página de aniversario con un árbol navideño de 25 luces, una por cada mes juntos. Al tocar cada luz aparece un mensaje de amor y al encender todas se abre una carta.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;1,400&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;color-scheme:dark;--fondo:#14213d;--texto:#fdf3e7;--luz:#ffc857;--rosa:#ff7d9c;--hoja:#2f6f62;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--texto);font:400 1rem/1.6 Nunito,sans-serif;text-align:center}
+body{background:radial-gradient(circle,#ffffff2e 3px,transparent 4px) 0 0/36px 36px,repeating-linear-gradient(45deg,#a4243b 0 28px,#8f1d33 28px 56px);min-height:100vh}
+main{position:relative;max-width:30rem;margin:4rem auto 2rem;width:calc(100% - 1.5rem);padding:3rem .75rem 2rem;background:var(--fondo);border:6px solid var(--luz);border-radius:1.2rem;box-shadow:0 14px 40px #0008}
+.mono{position:absolute;top:-2.6rem;left:50%;transform:translateX(-50%);font-size:4.5rem;line-height:1}
+.copo{position:fixed;top:-2rem;color:#fff;pointer-events:none;z-index:5;opacity:.8;animation:caer linear infinite}
+@keyframes caer{to{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.copo{display:none}}
+h1{font:500 2.3rem/1.15 Fraunces,serif;margin:0 0 .5rem}
+.arbol{margin:1.5rem 0 0}
+.fila{display:flex;justify-content:center;gap:.25rem;margin-bottom:.7rem}
+.luz{position:relative;width:2.1rem;height:2.1rem;border-radius:50%;border:0;background:radial-gradient(circle at 32% 28%,#fff9 0 10%,transparent 30%),var(--c);color:var(--texto);font:700 .8rem Nunito,sans-serif;cursor:pointer;padding:0}
+.luz::before{content:"";position:absolute;top:-5px;left:50%;width:10px;height:6px;margin-left:-5px;background:var(--luz);border-radius:2px}
+.luz.on{box-shadow:0 0 8px 4px var(--luz)}
+.luz:focus-visible{outline:3px solid var(--texto);outline-offset:2px}
+.tronco{width:2.5rem;height:2rem;background:#8a5a44;margin:auto;border-radius:0 0 6px 6px}
+#mensaje{min-height:5.5rem;font:italic 400 1.3rem/1.4 Fraunces,serif;margin:1.5rem 0 .5rem}
+#carta{background:var(--texto);color:var(--fondo);border-radius:1rem;padding:1.5rem;margin-top:1.5rem;border-top:6px solid var(--rosa)}
+</style></head><body>
+<main>
+<div class="mono" aria-hidden="true">🎀</div>
+<h1>Mi amor, 25 meses contigo💙✨❤️</h1>
+<p>Toca las luces. Cada una guarda algo que quiero decirte para este mes que cumplimos.</p>
+<div class="arbol" id="arbol"></div><div class="tronco"></div>
+<p id="mensaje" aria-live="polite">Empieza por la que quieras ❤️✨💙</p>
+<p id="cuenta">0 de 25 encendidas</p>
+<section id="carta" hidden>
+<h2>Feliz aniversario, mi amor</h2>
+<p>Encendiste las 25. Gracias por cada mes, por los días bonitos y por quedarte también en los difíciles. Quiero seguir sumando luces contigo.</p>
+<p>Te amo❤️✨💙,<br>Gael</p>
+</section>
+<p id="dias"></p>
+</main>
+<script>
+const m=["Me encanta cómo sonríes.","Contigo me siento en casa.","Eres mi persona favorita.","Gracias por escucharme.","Me gusta hasta no hacer nada contigo.","Tus abrazos me arreglan el día.","Me haces querer ser mejor.","Adoro tu risa.","Gracias por tu paciencia.","Eres lo primero que quiero contar cuando algo me pasa.","Me gusta cómo me motivas.","Contigo los planes simples son especiales.","Gracias por cuidarme.","Estoy orgulloso de ti.","Tu voz me calma.","Me encantan nuestros chistes que nadie más entiende (yerimuamuamua, pero meh kjsksjjks).","Eres mi lugar seguro.","Gracias por elegirme.","Me gusta imaginar el futuro contigo.","Haces bonitos mis dias.","Admiro tu forma de ser.","Tus sonrisas me ponen nerviso jsjsj.","Gracias por estos dos años y un mes.","Te volvería a escoger.","Te amo, hoy más que ayer."];
+const arbol=document.getElementById('arbol');let n=0,i=0;
+[1,3,5,7,9].forEach(t=>{const f=document.createElement('div');f.className='fila';
+for(let j=0;j<t;j++){const k=i++,b=document.createElement('button');b.className='luz';b.textContent=k+1;b.style.setProperty('--c',['#c9304a','#2f7f6b','#3d63b8','#a0559b'][k%4]);b.setAttribute('aria-label','Luz '+(k+1));
+b.onclick=()=>{document.getElementById('mensaje').textContent=m[k];if(b.classList.contains('on'))return;b.classList.add('on');n++;
+document.getElementById('cuenta').textContent=n+' de 25 encendidas';
+if(n===25){const c=document.getElementById('carta');c.hidden=false;c.scrollIntoView({behavior:'smooth'})}};
+f.appendChild(b)}arbol.appendChild(f)});
+for(let s=0;s<30;s++){const c=document.createElement('span');c.className='copo';c.textContent='❄';c.setAttribute('aria-hidden','true');
+c.style.cssText='left:'+Math.random()*97+'vw;font-size:'+(10+Math.random()*16)+'px;animation-duration:'+(7+Math.random()*8)+'s;animation-delay:-'+Math.random()*15+'s';document.body.appendChild(c)}
+const d=Math.floor((Date.now()-new Date(2024,10,22))/864e5);
+document.getElementById('dias').textContent='Llevamos '+d+' días juntos.';
+</script>
+</body></html>
